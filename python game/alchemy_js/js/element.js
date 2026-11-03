@@ -20,7 +20,7 @@ export class Element {
         return Math.hypot(this.rect.centerx - other.rect.centerx, this.rect.centery - other.rect.centery);
     }
 
-    // Проверка порогового условия срабатывания (экспоненциальное затухание по методичке)
+    // Проверка порогового условия срабатывания (экспоненциальное затухание)
     checkThreshold(other, threshold = 0.15, decayCoeff = 0.02, value0 = 1.0) {
         const d = this.distanceTo(other);
         const value = value0 * Math.exp(-decayCoeff * d);

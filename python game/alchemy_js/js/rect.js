@@ -18,7 +18,7 @@ export class Rect {
         return [this.centerx, this.centery];
     }
 
-    // Создает новый объект (копию), не мутируя текущий (требование ЛР 4)
+    // Создает новый объект (копию), не мутируя текущий
     move(dx, dy) {
         return new Rect(this.x + dx, this.y + dy, this.w, this.h);
     }
