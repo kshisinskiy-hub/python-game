@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алхимический Рынок — Виджет (ЛР 5)</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>Алхимический Рынок (HTML5 Canvas)</h1>
+            <p class="subtitle">Управление: <b>WASD / Стрелки</b> — перемещение активного элемента, <b>Shift</b> — ускорение, <b>Space</b> — попытка скрещивания, <b>Мышь</b> — выбор/перетаскивание, <b>R</b> — рестарт</p>
+        </header>
+
+        <main class="workspace">
+            <div class="canvas-wrapper">
+                <canvas id="game" width="800" height="600"></canvas>
+            </div>
+
+            <aside class="sidebar">
+                <section class="panel">
+                    <h2>Показатели (HUD)</h2>
+                    <div class="stat-row"><span>Статус симуляции:</span> <b id="hud-status">Активна</b></div>
+                    <div class="stat-row"><span>Активный элемент:</span> <b id="hud-active">—</b></div>
+                    <div class="stat-row"><span>Состояние (FSM):</span> <b id="hud-state">—</b></div>
+                    <div class="stat-row"><span>Элементов на поле:</span> <b id="hud-count">0</b></div>
+                    <div class="stat-row"><span>Создано новых:</span> <b id="hud-crafted">0</b></div>
+                    <div class="stat-row"><span>Шагов симуляции:</span> <b id="hud-steps">0</b></div>
+                    <div class="stat-row"><span>Радиус видимости:</span> <b id="hud-fog">260 px</b></div>
+                </section>
+
+                <section class="panel">
+                    <h2>Вызываемые сценарии</h2>
+                    <div class="btn-group">
+                        <button data-scenario="spawnRandom">✨ Призвать элемент</button>
+                        <button data-scenario="craftPulse">💥 Вспышка реакций</button>
+                        <button data-scenario="toggleFog">🌫️ Туман войны (Вкл/Выкл)</button>
+                        <button data-scenario="alchemyStorm">🌪️ Алхимический шторм</button>
+                        <button data-scenario="togglePause">⏸️ Пауза / Продолжить</button>
+                        <button data-scenario="resetGame" class="danger">🔄 Рестарт (R)</button>
+                    </div>
+                    <p class="hint">Консоль браузера: <code>AlchemyWidget.scenarios.spawnRandom('fire')</code></p>
+                </section>
+            </aside>
+        </main>
+    </div>
+
+    <script type="module" src="js/widget.js"></script>
+</body>
+</html>
