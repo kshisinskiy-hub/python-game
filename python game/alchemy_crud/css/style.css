@@ -1,0 +1,245 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #13131a;
+    color: #e2e4f0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 24px;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+    .header h1 {
+        font-size: 24px;
+        color: #ffffff;
+    }
+
+.subtitle {
+    font-size: 13px;
+    color: #8b8fa8;
+}
+
+.panel {
+    background-color: #1b1c26;
+    border: 1px solid #2b2d3d;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+    .panel h2 {
+        font-size: 16px;
+        color: #7aa2f7;
+        margin-bottom: 14px;
+    }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+label {
+    font-size: 13px;
+    color: #a9b1d6;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"] {
+    background-color: #13131a;
+    border: 1px solid #36394d;
+    border-radius: 6px;
+    color: #ffffff;
+    padding: 8px 10px;
+    font-size: 14px;
+    font-family: 'Consolas', 'Courier New', monospace;
+}
+
+input:focus {
+    outline: none;
+    border-color: #7aa2f7;
+}
+
+.error {
+    color: #f7768e;
+    font-size: 12px;
+    min-height: 16px;
+}
+
+.form-actions {
+    margin-top: 10px;
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.05s;
+}
+
+    button:hover {
+        opacity: 0.9;
+    }
+
+    button:active {
+        transform: translateY(1px);
+    }
+
+.btn-primary {
+    background-color: #7aa2f7;
+    color: #13131a;
+}
+
+.btn-secondary {
+    background-color: #292e42;
+    color: #c0caf5;
+    border: 1px solid #3b4261;
+}
+
+/* Фильтры */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+input[type="range"] {
+    accent-color: #7aa2f7;
+    cursor: pointer;
+}
+
+.filter-stats {
+    font-size: 14px;
+    color: #9ece6a;
+}
+
+/* Таблица */
+.table-wrapper {
+    overflow-x: auto;
+    padding: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #2b2d3d;
+}
+
+th {
+    background-color: #222433;
+    color: #7aa2f7;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tbody tr:hover {
+    background-color: #222430;
+}
+
+tbody tr.editing {
+    background-color: #25283a;
+}
+
+    tbody tr.editing input {
+        width: 100%;
+        padding: 5px 8px;
+    }
+
+.uuid-cell {
+    color: #6b7089;
+    font-size: 12px;
+}
+
+.actions-col {
+    width: 120px;
+    text-align: center;
+}
+
+.btn-edit, .btn-save {
+    background-color: #2d4f3e;
+    color: #9ece6a;
+    padding: 5px 10px;
+    margin-right: 4px;
+}
+
+.btn-delete, .btn-cancel {
+    background-color: #4a252d;
+    color: #f7768e;
+    padding: 5px 10px;
+}
+
+.empty-row {
+    text-align: center;
+    color: #6b7089;
+    padding: 24px;
+    font-family: 'Segoe UI', sans-serif;
+}
+th[data-sort] {
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s;
+}
+
+    th[data-sort]:hover {
+        color: #ffffff;
+    }
+
+    th[data-sort]::after {
+        content: ' ⇅';
+        opacity: 0.35;
+    }
+
+    th[data-sort].sort-asc::after {
+        content: ' ▲';
+        opacity: 1;
+    }
+
+    th[data-sort].sort-desc::after {
+        content: ' ▼';
+        opacity: 1;
+    }
