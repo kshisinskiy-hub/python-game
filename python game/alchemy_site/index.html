@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Алхимическая биржа</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-embedded>
+<div class="site-shell">
+  <header class="site-header">
+    <h1>⚗ Алхимическая биржа</h1>
+    <nav class="top-nav">
+      <a href="index.html" class="active">Котёл и рынок</a>
+      <a href="pages/inventory.html">Инвентарь (CRUD)</a>
+    </nav>
+    <div class="wallet" title="Кошелёк">💰 <b id="wallet-balance">0</b> з</div>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+    <nav class="mobile-menu" id="mobile-menu">
+      <a href="index.html" class="mobile-link">Котёл и рынок</a>
+      <a href="pages/inventory.html" class="mobile-link">Инвентарь (CRUD)</a>
+    </nav>
+    <p class="subtitle">WASD / стрелки — движение, Shift — ускорение, Space — реакция, R — рестарт</p>
+  </header>
+
+  <main class="split">
+    <section class="cauldron panel">
+      <div class="hud" aria-live="off">
+        <div class="hud-row"><span>Нестабильность котла</span><b id="hud-label">—</b></div>
+        <div class="meter"><div id="meter-fill" class="meter-fill low"></div></div>
+        <div class="hud-row small">
+          <span>Активный: <b id="hud-active">—</b></span>
+          <span>Реакций: <b id="hud-crafted">0</b></span>
+        </div>
+      </div>
+      <div class="canvas-box" id="canvas-box"><canvas id="game" width="800" height="600"></canvas></div>
+      <div class="hotbar" id="hotbar" aria-label="Инвентарь"></div>
+    </section>
+
+    <section class="market panel">
+      <div class="market-head">
+        <h2>Рынок элементов</h2>
+        <span class="timer">обновление через <b id="market-timer">10</b> с</span>
+      </div>
+      <div class="table-scroll">
+        <table id="market-table">
+          <thead><tr><th>Элемент</th><th>Цена</th><th>Δ</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="scenarios">
+        <h3>Сценарии</h3>
+        <div class="btn-group">
+          <button data-scenario="spawnRandom">✨ Призвать элемент</button>
+          <button data-scenario="craftPulse">💥 Вспышка реакций</button>
+          <button data-scenario="toggleFog">🌫️ Туман войны</button>
+          <button data-scenario="alchemyStorm">🌪️ Алхимический шторм</button>
+          <button data-scenario="togglePause">⏸️ Пауза / Продолжить</button>
+          <button data-scenario="resetGame" class="danger">🔄 Рестарт (R)</button>
+        </div>
+        <p id="msg" class="msg" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <
+</div>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

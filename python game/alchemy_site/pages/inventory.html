@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Алхимическая биржа — Инвентарь</title>
+  <link rel="stylesheet" href="../css/crud.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-scroll">
+<div class="site-shell">
+  <header class="site-header">
+    <h1>⚗ Алхимическая биржа</h1>
+    <nav class="top-nav">
+      <a href="../index.html">Котёл и рынок</a>
+      <a href="inventory.html" class="active">Инвентарь (CRUD)</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+    <nav class="mobile-menu" id="mobile-menu">
+      <a href="../index.html" class="mobile-link">Котёл и рынок</a>
+      <a href="inventory.html" class="mobile-link">Инвентарь (CRUD)</a>
+    </nav>
+  </header>
+  <main class="crud-main">
+<!-- Форма добавления (Create) -->
+        <section class="panel">
+            <h2>Добавить новый элемент</h2>
+            <form id="create-form" novalidate>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="name">Название элемента *</label>
+                        <input type="text" id="name" name="name" placeholder="Например: Плазма" required maxlength="40">
+                        <span class="error" id="err-name"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="color">Цвет (палитра) *</label>
+                        <input type="color" id="color" name="color" value="#7aa2f7">
+                        <span class="error" id="err-color"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="rarity">Редкость (1–10) *</label>
+                        <input type="number" id="rarity" name="rarity" value="1" min="1" max="10" step="1" required>
+                        <span class="error" id="err-rarity"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="basePrice">Рыночная цена (золото) *</label>
+                        <input type="number" id="basePrice" name="basePrice" value="25" min="0" max="1000000" step="any" required>
+                        <span class="error" id="err-basePrice"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="reactionRadius">Радиус реакции (px) *</label>
+                        <input type="number" id="reactionRadius" name="reactionRadius" value="80" min="10" max="1000" step="1" required>
+                        <span class="error" id="err-reactionRadius"></span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">+ Добавить элемент</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Панель фильтрации и поиска (Read / Filter) -->
+        <section class="panel filter-bar">
+            <div class="filter-group">
+                <label for="search-name">Поиск по названию:</label>
+                <input type="text" id="search-name" placeholder="Введите название...">
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-price">
+                    Макс. цена: <output id="price-output">1000</output> зол.
+                </label>
+                <input type="range" id="filter-price" min="0" max="1000" value="1000" step="10">
+            </div>
+
+            <div class="filter-stats">
+                Показано записей: <b id="records-count">0</b>
+            </div>
+        </section>
+
+        <!-- Таблица записей (Read / Update / Delete) -->
+        <section class="panel table-wrapper">
+            <table id="elements-table">
+                <thead>
+                    <tr>
+                        <th data-sort="name" title="Сортировать по названию">Название</th>
+                        <th>Цвет</th>
+                        <th data-sort="rarity" title="Сортировать по редкости">Редкость</th>
+                        <th data-sort="basePrice" title="Сортировать по цене">Цена (зол.)</th>
+                        <th data-sort="reactionRadius" title="Сортировать по радиусу">Радиус (px)</th>
+                        <th>UUID</th>
+                        <th class="actions-col">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Строки рендерятся динамически из crud.js -->
+                </tbody>
+            </table>
+        </section>
+      </main>
+</div>
+<script type="module" src="../js/crud.js"></script>
+<script type="module" src="../js/nav.js"></script>
+</body>
+</html>
