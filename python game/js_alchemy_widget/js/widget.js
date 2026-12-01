@@ -18,11 +18,13 @@ const ELEMENT_COLORS = {
     rain: { fill: '#2ac3de', stroke: '#7aa2f7', rgb: '42, 195, 222' }
 };
 
-class AlchemyWidgetApp {
+export class AlchemyWidgetApp {
     constructor(canvas, config) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
         this.config = config;
+        this.onFrame = null;      // хук для внешнего HUD (сайт, ЛР7)
+        this.onSelect = null;
 
         // Состояние симуляции
         this.paused = false;
@@ -59,6 +61,7 @@ class AlchemyWidgetApp {
     }
 
     selectElement(el) {
+        this.onSelect?.(el);
         if (this.activeElement && this.activeElement !== el) {
             this.activeElement.transitionTo(STATE.IDLE);
         }
@@ -105,7 +108,7 @@ class AlchemyWidgetApp {
         });
 
         // Мышь: выбор и перетаскивание элементов на Canvas
-        this.canvas.addEventListener('mousedown', (e) => {
+        this.canvas.addEventListener('pointerdown', (e) => {
             const { x, y } = this._getMousePos(e);
             for (let i = this.field.elements.length - 1; i >= 0; i--) {
                 const el = this.field.elements[i];
@@ -124,7 +127,7 @@ class AlchemyWidgetApp {
             }
         });
 
-        this.canvas.addEventListener('mousemove', (e) => {
+        this.canvas.addEventListener('pointermove', (e) => {
             if (!this.isMouseDragging || !this.activeElement) return;
             const { x, y } = this._getMousePos(e);
             const newX = Math.max(0, Math.min(this.canvas.width - this.activeElement.rect.w, x + this.dragOffsetX));
@@ -135,7 +138,7 @@ class AlchemyWidgetApp {
             );
         });
 
-        window.addEventListener('mouseup', () => {
+        window.addEventListener('pointerup', () => {
             if (!this.isMouseDragging || !this.activeElement) return;
             this.isMouseDragging = false;
             this.activeElement.transitionTo(STATE.IDLE);
@@ -156,8 +159,8 @@ class AlchemyWidgetApp {
     _getMousePos(e) {
         const rect = this.canvas.getBoundingClientRect();
         return {
-            x: e.clientX - rect.left,
-            y: e.clientY - rect.top
+            x: (e.clientX - rect.left) * (this.canvas.width / rect.width),
+            y: (e.clientY - rect.top) * (this.canvas.height / rect.height)
         };
     }
 
@@ -283,8 +286,13 @@ class AlchemyWidgetApp {
         }
 
         // 4. Отрисовка элементов
+        const drawn = [];
         for (const el of this.field.elements) {
-            this._drawElement(el);
+            if (this._drawElement(el)) drawn.push(el);
+        }
+        // Подписи рисуются вторым проходом, чтобы другие элементы их не перекрывали
+        for (const el of drawn) {
+            this._drawLabel(el);
         }
 
         // 5. Отрисовка границы радиуса видимости («туман»)
@@ -327,10 +335,12 @@ class AlchemyWidgetApp {
         // Проверка видимости (неактивные элементы за пределами радиуса скрываются в «тумане»)
         if (this.fogEnabled && this.activeElement && !isActive) {
             const dist = this.activeElement.distanceTo(el);
-            if (dist > VISIBLE_RADIUS) return;
+            if (dist > VISIBLE_RADIUS) return false;
         }
 
-        const palette = ELEMENT_COLORS[el.typeId] || { fill: '#565f89', stroke: '#a9b1d6' };
+        const palette = el.color
+            ? { fill: el.color, stroke: 'rgba(255, 255, 255, 0.65)' }   // свой цвет из палитры CRUD
+            : (ELEMENT_COLORS[el.typeId] || { fill: '#565f89', stroke: '#a9b1d6' });
         const { x, y, w, h } = el.rect;
 
         // Тело элемента (примитивы Canvas)
@@ -347,14 +357,8 @@ class AlchemyWidgetApp {
         // Внутренний алхимический символ (круг)
         ctx.fillStyle = 'rgba(22, 22, 30, 0.35)';
         ctx.beginPath();
-        ctx.arc(el.rect.centerx, el.rect.centery - 6, 18, 0, Math.PI * 2);
+        ctx.arc(el.rect.centerx, el.rect.centery, 18, 0, Math.PI * 2);
         ctx.fill();
-
-        // Подпись названия элемента
-        ctx.fillStyle = '#16161e';
-        ctx.font = 'bold 13px Segoe UI, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(el.name, el.rect.centerx, y + h - 10);
 
         // Индикатор состояния конечного автомата над элементом
         if (isActive || el.state !== STATE.IDLE) {
@@ -364,9 +368,41 @@ class AlchemyWidgetApp {
             ctx.arc(el.rect.centerx, y - 10, 5, 0, Math.PI * 2);
             ctx.fill();
         }
+        return true;
+    }
+
+    // Название под квадратом элемента: всегда чёрный текст на белом фоне
+    _drawLabel(el) {
+        const { ctx, canvas } = this;
+        const { x, y, w, h } = el.rect;
+        const scale = canvas.clientWidth ? canvas.clientWidth / canvas.width : 1;
+        const fontPx = Math.max(13, 11 / scale);   // на узком экране шрифт не мельчает
+        ctx.font = `bold ${fontPx}px Segoe UI, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const text = String(el.name);
+        const boxW = ctx.measureText(text).width + fontPx;
+        const boxH = fontPx * 1.7;
+        const boxX = Math.max(2, Math.min(canvas.width - boxW - 2, x + w / 2 - boxW / 2));
+        const boxY = Math.min(y + h + 4, canvas.height - boxH - 2);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, boxW, boxH, boxH / 3);
+        ctx.fill();
+        ctx.strokeStyle = '#16161e';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = '#000000';
+        ctx.fillText(text, boxX + boxW / 2, boxY + boxH / 2 + 1);
+        ctx.textBaseline = 'alphabetic';
     }
 
     _updateHUD() {
+        this.onFrame?.(this);
+        if (!document.querySelector('#hud-status')) return;
         document.querySelector('#hud-status').textContent = this.paused ? 'Пауза' : 'Активна';
         document.querySelector('#hud-active').textContent = this.activeElement ? this.activeElement.name : '—';
         document.querySelector('#hud-state').textContent = this.activeElement ? this.activeElement.state : '—';
@@ -378,7 +414,7 @@ class AlchemyWidgetApp {
 }
 
 // Инициализация приложения
-async function init() {
+export async function loadConfig() {
     let config;
     try {
         const response = await fetch('../alchemy_js/recipes.json');
@@ -404,6 +440,11 @@ async function init() {
         };
     }
 
+    return config;
+}
+
+async function init() {
+    const config = await loadConfig();
     const canvas = document.querySelector('#game');
     const widget = new AlchemyWidgetApp(canvas, config);
 
@@ -432,4 +473,4 @@ async function init() {
     requestAnimationFrame(loop);
 }
 
-init();
+if (!document.body.hasAttribute('data-embedded')) init();
