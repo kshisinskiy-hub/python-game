@@ -67,4 +67,14 @@ python3 -m http.server 8000
 
 ## Скриншоты
 
-Добавьте свои: `screenshots/main.png` (главная), `screenshots/mobile.png` (мобильный вид).
+## CRUD панель(ПК)
+<img width="1232" height="709" alt="Screenshot_16" src="https://github.com/user-attachments/assets/a9263539-4864-4ae7-b131-6ab2dea0402d" />
+
+## Главная страница игры(ПК)
+<img width="1240" height="709" alt="Screenshot_15" src="https://github.com/user-attachments/assets/07c12ba2-4964-45f7-b07b-26dc4e6f2f23" />
+
+## CRUD панель(моб. устройства)
+<img width="499" height="702" alt="Screenshot_18" src="https://github.com/user-attachments/assets/d180a673-cf2c-4d9d-856b-9b7d03c1fec9" />
+
+## Главная страница игры(моб. устройства)
+<img width="505" height="706" alt="Screenshot_17" src="https://github.com/user-attachments/assets/f38e031c-2976-44e0-9574-4781c2455f17" />
